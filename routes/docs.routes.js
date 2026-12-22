@@ -9,7 +9,7 @@ router.get("/", async(_req, res) => {
 
 /* Return other assets for homepage */
 router.get("/:asset", async(req, res) => {
-  res.sendFile(path.join(__dirname, `../docs/${req.params.asset}`));
+  res.sendFile(req.params.asset, { root: path.join(__dirname, "../docs") });
 });
 
 module.exports = router

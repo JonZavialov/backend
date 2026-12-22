@@ -4,6 +4,7 @@ const cors = require("cors");
 require("dotenv").config();
 
 const app = express();
+app.use("/.well-known/acme-challenge", express.static("/var/www/acme/.well-known/acme-challenge"));
 app.use(morgan("tiny"));
 app.use(express.json());
 app.use(
